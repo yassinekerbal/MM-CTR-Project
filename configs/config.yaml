@@ -1,0 +1,22 @@
+
+project:
+  name: MM-CTR
+  seed: 42
+
+data:
+  dataset_name: MicroLens_1M_x2
+  embedding_dim: 128
+
+task1:
+  modalities:
+    - text
+    - image
+  fusion_methods:
+    - text_only
+    - image_only
+    - concatenation
+    - fixed_weights
+    - gated_fusion
+
+task2:
+  metric: AUC

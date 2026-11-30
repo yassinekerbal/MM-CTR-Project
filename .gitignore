@@ -1,0 +1,18 @@
+
+# Dataset et donnees generees
+data/
+results/
+checkpoints/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# Notebooks temporaires
+.ipynb_checkpoints/
+
+# Configuration locale
+.env
+
+# Depot Git imbrique du code officiel
+official_baseline/.git/
