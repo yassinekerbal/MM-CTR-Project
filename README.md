@@ -14,7 +14,18 @@ Le principe consiste à exploiter différentes informations relatives aux utilis
 
 Deux approches complémentaires sont étudiées : Task 1 et Task 2.
 
-## 2. Jeu de données
+## 2. Vidéo de présentation du projet
+
+Conformément aux consignes de l'enseignant, une vidéo de présentation de **3 à 6 minutes** accompagne ce projet.
+
+Cette vidéo présente :
+- L'approche globale adoptée.
+- Les principaux choix de conception et de modélisation.
+- Les résultats obtenus lors de l'évaluation.
+
+**Lien de la vidéo :** [Voir la présentation du projet](URL_DE_TA_VIDEO)
+
+## 3. Jeu de données
 
 Les expérimentations utilisent le jeu de données **MicroLens_1M_x2**, composé notamment de :
 
@@ -26,7 +37,7 @@ Les expérimentations utilisent le jeu de données **MicroLens_1M_x2**, composé
 
 Le jeu de données original n'est pas inclus dans ce dépôt GitHub.
 
-## 3. Méthodologie et approches développées
+## 4. Méthodologie et approches développées
 
 ### Task 1 – Représentations multimodales, fusion adaptative et DIN
 
@@ -58,7 +69,7 @@ Un modèle CTR personnalisé est développé avec les composants suivants :
 
 Les représentations d'items fournies par les organisateurs restent fixes pendant l'entraînement du modèle.
 
-## 4. Résultats expérimentaux
+## 5. Résultats expérimentaux
 
 Les performances sont évaluées à l'aide de l'aire sous la courbe ROC (*AUC – Area Under the ROC Curve*).
 
@@ -73,7 +84,7 @@ Les deux modèles ont également généré des prédictions sur les **343 025 ex
 
 **Remarque :** les valeurs présentées correspondent aux résultats de validation et non aux scores officiels obtenus sur Codabench.
 
-## 5. Structure du projet
+## 6. Structure du projet
 
 ```text
 MM-CTR-Project/
@@ -116,7 +127,7 @@ MM-CTR-Project/
 
 Les dossiers contenant les données, les résultats expérimentaux et les checkpoints sont exclus du dépôt GitHub afin d'éviter le stockage de fichiers volumineux.
 
-## 6. Technologies utilisées
+## 7. Technologies utilisées
 
 - **Python** : développement et traitement des données.
 - **PyTorch** : conception et entraînement des modèles.
@@ -127,7 +138,7 @@ Les dossiers contenant les données, les résultats expérimentaux et les checkp
 - **Google Colab** : environnement d'expérimentation.
 - **Git et GitHub** : gestion et partage du code.
 
-## 7. Reproductibilité des expérimentations
+## 8. Reproductibilité des expérimentations
 
 Pour reproduire les expérimentations :
 
@@ -141,7 +152,7 @@ Pour reproduire les expérimentations :
 
 Les expérimentations ont été réalisées principalement avec Google Colab.
 
-## 8. Auteur
+## 9. Auteur
 
 **Yassine Kerbal**
 
