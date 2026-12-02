@@ -14,7 +14,13 @@ Le principe consiste à exploiter différentes informations relatives aux utilis
 
 Deux approches complémentaires sont étudiées : Task 1 et Task 2.
 
-## 2. Vidéo de présentation du projet
+## 2. Graphical Abstract
+
+Le schéma suivant présente le pipeline global du projet MM-CTR, depuis les données multimodales jusqu'à la génération des prédictions CTR.
+
+![Graphical Abstract du projet MM-CTR](graphical_abstract.png)
+
+## 3. Vidéo de présentation du projet
 
 Conformément aux consignes de l'enseignant, une vidéo de présentation de **3 à 6 minutes** accompagne ce projet.
 
@@ -25,7 +31,7 @@ Cette vidéo présente :
 
 **Lien de la vidéo :** [Voir la présentation du projet](URL_DE_TA_VIDEO)
 
-## 3. Jeu de données
+## 4. Jeu de données
 
 Les expérimentations utilisent le jeu de données **MicroLens_1M_x2**, composé notamment de :
 
@@ -37,7 +43,7 @@ Les expérimentations utilisent le jeu de données **MicroLens_1M_x2**, composé
 
 Le jeu de données original n'est pas inclus dans ce dépôt GitHub.
 
-## 4. Méthodologie et approches développées
+## 5. Méthodologie et approches développées
 
 ### Task 1 – Représentations multimodales, fusion adaptative et DIN
 
@@ -69,7 +75,7 @@ Un modèle CTR personnalisé est développé avec les composants suivants :
 
 Les représentations d'items fournies par les organisateurs restent fixes pendant l'entraînement du modèle.
 
-## 5. Résultats expérimentaux
+## 6. Résultats expérimentaux
 
 Les performances sont évaluées à l'aide de l'aire sous la courbe ROC (*AUC – Area Under the ROC Curve*).
 
@@ -84,10 +90,12 @@ Les deux modèles ont également généré des prédictions sur les **343 025 ex
 
 **Remarque :** les valeurs présentées correspondent aux résultats de validation et non aux scores officiels obtenus sur Codabench.
 
-## 6. Structure du projet
+## 7. Structure du projet
 
 ```text
 MM-CTR-Project/
+│
+├── graphical_abstract.png
 │
 ├── configs/
 │   └── config.yaml
@@ -127,7 +135,7 @@ MM-CTR-Project/
 
 Les dossiers contenant les données, les résultats expérimentaux et les checkpoints sont exclus du dépôt GitHub afin d'éviter le stockage de fichiers volumineux.
 
-## 7. Technologies utilisées
+## 8. Technologies utilisées
 
 - **Python** : développement et traitement des données.
 - **PyTorch** : conception et entraînement des modèles.
@@ -138,7 +146,7 @@ Les dossiers contenant les données, les résultats expérimentaux et les checkp
 - **Google Colab** : environnement d'expérimentation.
 - **Git et GitHub** : gestion et partage du code.
 
-## 8. Reproductibilité des expérimentations
+## 9. Reproductibilité des expérimentations
 
 Pour reproduire les expérimentations :
 
@@ -152,7 +160,7 @@ Pour reproduire les expérimentations :
 
 Les expérimentations ont été réalisées principalement avec Google Colab.
 
-## 9. Auteur
+## 10. Auteur
 
 **Yassine Kerbal**
 
