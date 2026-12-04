@@ -2,21 +2,22 @@
 
 ## 1. Présentation du projet
 
-Ce projet s'inscrit dans le cadre du challenge **« MM-CTR: The Multimodal CTR Prediction Challenge at WebConf 2025 »**.
+Ce projet s'inscrit dans le cadre du challenge **« MM-CTR: The Multimodal CTR Prediction Challenge at WebConf 2025 »**, réalisé dans le cadre du module **Web Mining & LLMs**.
 
 L'objectif est de développer des modèles de prédiction du taux de clic (*Click-Through Rate – CTR*) à partir du jeu de données **MicroLens_1M_x2**.
 
 Le principe consiste à exploiter différentes informations relatives aux utilisateurs et aux éléments recommandés (*items*), notamment :
+
 - Les informations textuelles des items.
 - Les caractéristiques visuelles des images.
 - Les caractéristiques catégorielles.
 - L'historique des interactions des utilisateurs.
 
-Deux approches complémentaires sont étudiées : Task 1 et Task 2.
+Deux approches complémentaires sont étudiées : **Task 1** et **Task 2**, dans le cadre d'une approche combinée.
 
 ## 2. Graphical Abstract
 
-Le schéma suivant présente le pipeline global du projet MM-CTR, depuis les données multimodales jusqu'à la génération des prédictions CTR.
+Le schéma suivant présente le pipeline global du projet MM-CTR, depuis l'extraction des caractéristiques multimodales jusqu'à la génération des prédictions CTR.
 
 ![Graphical Abstract du projet MM-CTR](graphical_abstract.png)
 
@@ -25,8 +26,10 @@ Le schéma suivant présente le pipeline global du projet MM-CTR, depuis les don
 Conformément aux consignes de l'enseignant, une vidéo de présentation de **3 à 6 minutes** accompagne ce projet.
 
 Cette vidéo présente :
+
 - L'approche globale adoptée.
 - Les principaux choix de conception et de modélisation.
+- Les architectures développées pour les deux tâches.
 - Les résultats obtenus lors de l'évaluation.
 
 **Lien de la vidéo :** [Voir la présentation du projet](URL_DE_TA_VIDEO)
@@ -41,13 +44,13 @@ Les expérimentations utilisent le jeu de données **MicroLens_1M_x2**, composé
 - `item_info.parquet` : informations et représentations des items.
 - `item_raw_feature.parquet` : caractéristiques textuelles et visuelles brutes.
 
-Le jeu de données original n'est pas inclus dans ce dépôt GitHub.
+Le jeu de données original n'est pas inclus dans ce dépôt GitHub en raison de sa taille et des conditions de distribution.
 
 ## 5. Méthodologie et approches développées
 
 ### Task 1 – Représentations multimodales, fusion adaptative et DIN
 
-L'objectif de cette première approche est de construire une représentation multimodale de dimension 128 pour chaque item.
+L'objectif de cette première approche est de construire une représentation multimodale de dimension **128** pour chaque item.
 
 Le pipeline comprend les étapes suivantes :
 
@@ -58,22 +61,24 @@ Le pipeline comprend les étapes suivantes :
 5. Développement d'un mécanisme de fusion adaptative (*Gated Fusion*).
 6. Utilisation des représentations multimodales obtenues dans le modèle officiel DIN (*Deep Interest Network*) pour la prédiction du CTR.
 
-Le mécanisme Gated Fusion apprend à pondérer les informations textuelles et visuelles afin de produire une représentation multimodale unifiée.
+Le mécanisme Gated Fusion apprend à pondérer les informations textuelles et visuelles afin de produire une représentation multimodale unifiée de 128 dimensions.
 
 ### Task 2 – Développement d'un modèle CTR personnalisé
 
-La deuxième approche utilise les représentations d'items de 128 dimensions fournies par les organisateurs du challenge.
+La deuxième approche utilise les représentations multimodales de **128 dimensions générées dans la Task 1** à l'aide du mécanisme Gated Fusion.
 
 Un modèle CTR personnalisé est développé avec les composants suivants :
 
 1. Extraction de la représentation de l'item cible.
-2. Extraction des représentations des items présents dans l'historique utilisateur.
-3. Mécanisme d'attention par produit scalaire entre l'item cible et l'historique.
+2. Extraction des représentations des 50 items présents dans l'historique utilisateur.
+3. Mécanisme d'attention par produit scalaire entre l'item cible et les items de l'historique.
 4. Construction d'un vecteur de contexte représentant les intérêts de l'utilisateur.
 5. Intégration des caractéristiques catégorielles `likes_level` et `views_level`.
 6. Utilisation d'un réseau de neurones multicouche (MLP) pour produire la probabilité de clic.
 
-Les représentations d'items fournies par les organisateurs restent fixes pendant l'entraînement du modèle.
+Les représentations multimodales générées dans la Task 1 sont conservées figées pendant l'entraînement du modèle CTR personnalisé. Les autres paramètres du modèle sont entraînés afin d'apprendre à prédire le taux de clic.
+
+Les deux tâches sont réalisées séparément, dans une approche en cascade : les représentations produites par la Task 1 sont utilisées comme entrées du modèle de la Task 2.
 
 ## 6. Résultats expérimentaux
 
@@ -83,12 +88,14 @@ Résultats obtenus sur l'ensemble de validation :
 
 | Approche | AUC de validation |
 |---|---:|
-| Task 1 – Gated Fusion + DIN | 0,73717 |
-| Task 2 – Modèle CTR personnalisé | 0,70344 |
+| Task 1 – Gated Fusion + DIN | **0,73717** |
+| Task 2 – Modèle CTR personnalisé | **0,70088** |
 
 Les deux modèles ont également généré des prédictions sur les **343 025 exemples** de l'ensemble de test non étiqueté.
 
-**Remarque :** les valeurs présentées correspondent aux résultats de validation et non aux scores officiels obtenus sur Codabench.
+Le fichier final de soumission est disponible dans `results/prediction.zip`. Il contient les prédictions combinées des deux tâches.
+
+**Remarque :** les valeurs présentées correspondent aux résultats obtenus sur l'ensemble de validation et non aux scores officiels de la compétition sur Codabench.
 
 ## 7. Structure du projet
 
@@ -100,23 +107,12 @@ MM-CTR-Project/
 ├── configs/
 │   └── config.yaml
 │
-├── data/
-│   ├── MicroLens_1M_x2/
-│   └── processed/
-│
 ├── notebooks/
 │   ├── 01_exploration_dataset.ipynb
 │   ├── 02_data_preprocessing.ipynb
 │   ├── 03_task1_multimodal_embeddings.ipynb
 │   ├── 04_task1_gated_fusion.ipynb
 │   └── 05_task2_custom_ctr.ipynb
-│
-├── src/
-│   ├── preprocessing/
-│   ├── embeddings/
-│   ├── fusion/
-│   ├── models/
-│   └── evaluation/
 │
 ├── official_baseline/
 │   ├── config/
@@ -125,15 +121,16 @@ MM-CTR-Project/
 │   └── run_expid.py
 │
 ├── results/
-│   ├── task1_din_predictions.csv
-│   └── task2/
+│   └── prediction.zip
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-Les dossiers contenant les données, les résultats expérimentaux et les checkpoints sont exclus du dépôt GitHub afin d'éviter le stockage de fichiers volumineux.
+Les données brutes, les représentations générées et les checkpoints volumineux sont exclus du dépôt GitHub afin d'éviter le stockage de fichiers trop volumineux.
+
+Le fichier final `results/prediction.zip` est conservé dans le dépôt afin de faciliter l'accès à la soumission.
 
 ## 8. Technologies utilisées
 
@@ -160,6 +157,8 @@ Pour reproduire les expérimentations :
 
 Les expérimentations ont été réalisées principalement avec Google Colab.
 
+Les fichiers de données et les représentations intermédiaires doivent être générés localement avant l'exécution complète des notebooks.
+
 ## 10. Auteur
 
 **Yassine Kerbal**
@@ -167,3 +166,5 @@ Les expérimentations ont été réalisées principalement avec Google Colab.
 Étudiant en Master Web Intelligence et Sciences des Données (WISD).
 
 **Projet académique :** MM-CTR – Multimodal CTR Prediction Challenge.
+
+**Module :** Web Mining & LLMs.
