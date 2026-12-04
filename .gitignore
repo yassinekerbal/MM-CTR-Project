@@ -1,7 +1,9 @@
-
 # Dataset et donnees generees
 data/
 results/
+!results/
+results/*
+!results/prediction.zip
 checkpoints/
 
 # Fichiers Python temporaires
