@@ -32,7 +32,7 @@ Cette vidéo présente :
 - Les architectures développées pour les deux tâches.
 - Les résultats obtenus lors de l'évaluation.
 
-**Lien de la vidéo :** [Voir la présentation du projet](URL_DE_TA_VIDEO)
+**Lien de la vidéo :** [Voir la présentation du projet](https://drive.google.com/file/d/1QpppSHyweZaXXwhebBH3bEBM6edxMkfz/view?usp=sharing)
 
 ## 4. Jeu de données
 
